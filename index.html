@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kantin Sehat Sekolah - Katalog Menu Pre-Order</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="index.html" class="brand">
+        <span class="brand-badge">E-KANTIN</span>
+        <span>Kantin Sehat Sekolah</span>
+      </a>
+      <nav aria-label="Navigasi Utama">
+        <ul class="nav-links">
+          <li><a href="index.html" class="active">Katalog Menu</a></li>
+          <li><a href="detail.html?id=1">Detail Menu</a></li>
+          <li>
+            <a href="order.html" class="cart-link">
+              Keranjang & Pesan <span id="nav-cart-count" class="badge">0</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <h1>Pesan Makan Istirahat Lebih Cepat Tanpa Antre</h1>
+        <p>
+          Layanan simulasi pre-order menu Kantin Sekolah. Pilih makanan atau minuman,
+          cek komposisi, dan ambil pesanan sesuai sesi istirahat.
+        </p>
+      </div>
+      <div class="hero-info">
+        <strong>Jam Layanan Simulasi:</strong>
+        <span>Istirahat 1: 09.45 – 10.15 WITA</span>
+        <span>Istirahat 2: 12.15 – 12.45 WITA</span>
+      </div>
+    </section>
+
+    <section class="controls" aria-label="Pencarian dan Filter Menu">
+      <div class="search-box">
+        <label for="search-input" class="sr-only">Cari menu</label>
+        <input
+          type="search"
+          id="search-input"
+          placeholder="Cari nasi goreng, soto, jus jeruk..."
+        />
+      </div>
+      <div class="filter-group" role="group" aria-label="Filter Kategori">
+        <button type="button" class="filter-btn active" data-category="Semua">Semua</button>
+        <button type="button" class="filter-btn" data-category="Makanan Berat">Makanan Berat</button>
+        <button type="button" class="filter-btn" data-category="Camilan">Camilan</button>
+        <button type="button" class="filter-btn" data-category="Minuman">Minuman</button>
+      </div>
+    </section>
+
+    <div id="toast-notification" class="toast" role="status" aria-live="polite"></div>
+
+    <section aria-label="Daftar Menu Kantin">
+      <div id="menu-grid" class="menu-grid"></div>
+      <p id="empty-state" class="empty-state hidden">
+        Menu tidak ditemukan. Coba gunakan kata kunci atau kategori lain.
+      </p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>Modul Front-End E-Business System • Simulasi Layanan Kantin Sekolah (Konteks PPL)</p>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

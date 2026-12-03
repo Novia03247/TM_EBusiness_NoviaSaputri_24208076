@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Keranjang & Formulir Pemesanan - Kantin Sehat Sekolah</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="index.html" class="brand">
+        <span class="brand-badge">E-KANTIN</span>
+        <span>Kantin Sehat Sekolah</span>
+      </a>
+      <nav aria-label="Navigasi Utama">
+        <ul class="nav-links">
+          <li><a href="index.html">Katalog Menu</a></li>
+          <li><a href="detail.html?id=1">Detail Menu</a></li>
+          <li>
+            <a href="order.html" class="cart-link active">
+              Keranjang & Pesan <span id="nav-cart-count" class="badge">0</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-title">
+      <h1>Ringkasan Keranjang & Formulir Pre-Order</h1>
+      <p>Periksa daftar menu pilihan Anda dan lengkapi data simulasi pemesanan di bawah ini.</p>
+    </div>
+
+    <div id="form-alert" class="alert hidden" role="alert"></div>
+
+    <div class="checkout-layout">
+      <!-- Kolom Kiri: Daftar Keranjang -->
+      <section class="card" aria-label="Daftar Item Keranjang">
+        <div class="card-header-row">
+          <h2>Daftar Pesanan</h2>
+          <button type="button" id="clear-cart-btn" class="btn-text-danger">Kosongkan</button>
+        </div>
+
+        <div id="cart-items-container"></div>
+
+        <div class="summary-box">
+          <div class="summary-row">
+            <span>Total Item</span>
+            <strong id="summary-total-items">0 porsi</strong>
+          </div>
+          <div class="summary-row total">
+            <span>Total Biaya Simulasi</span>
+            <strong id="summary-total-price">Rp 0</strong>
+          </div>
+        </div>
+      </section>
+
+      <!-- Kolom Kanan: Formulir Pemesanan -->
+      <section class="card" aria-label="Formulir Pre-Order">
+        <h2>Data Pengambilan Pesanan</h2>
+        <p class="helper-note">
+          *Gunakan nama/kelas simulasi. Jangan memasukkan nomor telepon pribadi atau data sensitif.
+        </p>
+
+        <form id="preorder-form" novalidate>
+          <div class="form-group">
+            <label for="customer-name">Nama Pemesan (Simulasi) <span class="req">*</span></label>
+            <input
+              type="text"
+              id="customer-name"
+              name="customerName"
+              placeholder="Contoh: Andi Pratama (Simulasi)"
+              required
+            />
+            <small class="error-msg" id="err-name"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="customer-role">Peran / Unit Kelas <span class="req">*</span></label>
+            <select id="customer-role" name="customerRole" required>
+              <option value="">-- Pilih Peran / Kelas --</option>
+              <option value="Siswa Kelas X">Siswa Kelas X</option>
+              <option value="Siswa Kelas XI">Siswa Kelas XI</option>
+              <option value="Siswa Kelas XII">Siswa Kelas XII</option>
+              <option value="Guru / Staf Sekolah">Guru / Staf Sekolah</option>
+            </select>
+            <small class="error-msg" id="err-role"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="pickup-session">Sesi Pengambilan <span class="req">*</span></label>
+            <select id="pickup-session" name="pickupSession" required>
+              <option value="">-- Pilih Sesi Istirahat --</option>
+              <option value="Istirahat 1 (09.45 - 10.15)">Istirahat 1 (09.45 – 10.15)</option>
+              <option value="Istirahat 2 (12.15 - 12.45)">Istirahat 2 (12.15 – 12.45)</option>
+            </select>
+            <small class="error-msg" id="err-session"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="payment-method">Metode Pembayaran Simulasi <span class="req">*</span></label>
+            <select id="payment-method" name="paymentMethod" required>
+              <option value="Tunai di Loket Kantin">Tunai di Loket Kantin</option>
+              <option value="Voucher / Kartu Kantin Sekolah">Voucher / Kartu Kantin Sekolah</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="order-notes">Catatan Tambahan (Opsional)</label>
+            <textarea
+              id="order-notes"
+              name="orderNotes"
+              rows="3"
+              placeholder="Contoh: Tidak pakai sambal / es batu sedikit"
+            ></textarea>
+          </div>
+
+          <button type="submit" class="btn-primary btn-block">Kirim Pesanan Pre-Order</button>
+        </form>
+      </section>
+    </div>
+
+    <!-- Bukti Ringkasan Pesanan Berhasil -->
+    <section id="receipt-box" class="receipt-card hidden" aria-live="polite">
+      <div class="receipt-header">
+        <span class="status-pill">PESANAN TERKONFIRMASI</span>
+        <h2>Bukti Pre-Order Kantin Sekolah</h2>
+        <p>Tunjukkan kode antrean simulasi ini saat mengambil pesanan di stan kantin.</p>
+      </div>
+      <div id="receipt-details" class="receipt-body"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>Modul Front-End E-Business System • Simulasi Layanan Kantin Sekolah (Konteks PPL)</p>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
